@@ -7,8 +7,6 @@ use app\assets\AppAsset;
 use app\widgets\Alert;
 use yii\bootstrap4\Breadcrumbs;
 use yii\bootstrap4\Html;
-use yii\bootstrap4\Nav;
-use yii\bootstrap4\NavBar;
 
 AppAsset::register($this);
 
@@ -28,41 +26,43 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
 <body class="d-flex flex-column h-100 eco-body">
 <?php $this->beginBody() ?>
 
-<header id="header">
-    <?php
-    NavBar::begin([
-        'brandLabel' => '<span class="eco-logo-dot"></span> ЭкоБайк',
-        'brandUrl' => Yii::$app->homeUrl,
-        'options' => ['class' => 'navbar navbar-expand-lg navbar-eco fixed-top'],
-    ]);
+<header id="header" class="site-header">
+    <div class="header-container">
+        <nav class="nav-bar" aria-label="Основная навигация">
+            <?= Html::a(
+                '<svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#326534"/><path d="M13.2 5.5 8.2 13h3.6l-.9 5.5 5-7.5h-3.6l.9-5.5z" fill="#fff"/><path d="M5.5 9.2a7 7 0 0 1 2.2-2.8" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg><span>ЭкоБайк</span>',
+                Yii::$app->homeUrl,
+                ['class' => 'brand', 'encode' => false]
+            ) ?>
 
-    echo Nav::widget([
-        'options' => ['class' => 'navbar-nav mx-auto mb-2 mb-lg-0'],
-        'items' => [
-            ['label' => 'Главная', 'url' => ['/site/index']],
-            ['label' => 'Маршруты и эко-тропы', 'url' => ['/site/index', '#' => 'routes']],            
-            ['label' => 'Каталог велосипедов', 'url' => ['/site/index', '#' => 'fleet']], // Внутренняя страница Yii2
-            ['label' => 'Как арендовать', 'url' => ['/site/index', '#' => 'how-to-rent']],
-            ['label' => 'Контакты', 'url' => ['/site/contact']],
-        ],
-    ]);
+            <button class="nav-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="primary-nav">
+                <span></span><span></span><span></span>
+            </button>
 
-    echo '<div class="d-flex gap-2 align-items-center">';
-    echo Html::a('Забронировать', ['/site/contact'], ['class' => 'btn btn-eco-accent btn-sm px-3']);
-    if (Yii::$app->user->isGuest) {
-        echo Html::a('Войти', ['/site/login'], ['class' => 'btn btn-eco-outline btn-sm px-3']);
-    } else {
-        echo Html::beginForm(['/site/logout'], 'post', ['class' => 'd-inline'])
-            . Html::submitButton(
-                'Выйти (' . Html::encode(Yii::$app->user->identity->username) . ')',
-                ['class' => 'btn btn-eco-outline btn-sm px-3']
-            )
-            . Html::endForm();
-    }
-    echo '</div>';
+            <div class="nav-content" id="primary-nav">
+                <ul class="nav-links">
+                    <li><?= Html::a('Каталог', ['/site/index', '#' => 'fleet'], ['class' => 'nav-link']) ?></li>
+                    <li><?= Html::a('Маршруты', ['/site/index', '#' => 'trails'], ['class' => 'nav-link']) ?></li>
+                    <li><?= Html::a('Как арендовать', ['/site/index', '#' => 'how-to-rent'], ['class' => 'nav-link']) ?></li>
+                    <li><?= Html::a('Контакты', ['/site/index', '#' => 'contacts'], ['class' => 'nav-link']) ?></li>
+                </ul>
 
-    NavBar::end();
-    ?>
+                <div class="nav-actions">
+                    <?= Html::a('Забронировать', ['/site/index', '#' => 'booking'], ['class' => 'btn-mint']) ?>
+                    <?php if (Yii::$app->user->isGuest): ?>
+                        <?= Html::a('Войти', ['/site/login'], ['class' => 'btn-outline']) ?>
+                    <?php else: ?>
+                        <?= Html::beginForm(['/site/logout'], 'post', ['class' => 'nav-logout']) ?>
+                        <?= Html::submitButton(
+                            'Выйти (' . Html::encode(Yii::$app->user->identity->username) . ')',
+                            ['class' => 'btn-outline']
+                        ) ?>
+                        <?= Html::endForm() ?>
+                    <?php endif; ?>
+                </div>
+            </div>
+        </nav>
+    </div>
 </header>
 
 <main id="main" class="flex-shrink-0 eco-main" role="main">
@@ -79,7 +79,7 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
     <?php endif; ?>
 </main>
 
-<footer id="footer" class="footer mt-auto eco-footer">
+<footer id="contacts" class="footer mt-auto eco-footer">
     <div class="container py-5">
         <div class="row gy-4">
             <div class="col-lg-5 col-md-6">
@@ -113,6 +113,32 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
         </div>
     </div>
 </footer>
+
+<?php
+$this->registerJs(<<<'JS'
+(function () {
+    var toggle = document.querySelector('.nav-toggle');
+    var menu = document.getElementById('primary-nav');
+    if (!toggle || !menu) return;
+
+    toggle.addEventListener('click', function () {
+        var isOpen = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', String(!isOpen));
+        toggle.setAttribute('aria-label', isOpen ? 'Открыть меню' : 'Закрыть меню');
+        menu.classList.toggle('is-open', !isOpen);
+    });
+
+    menu.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+            toggle.setAttribute('aria-expanded', 'false');
+            toggle.setAttribute('aria-label', 'Открыть меню');
+            menu.classList.remove('is-open');
+        });
+    });
+})();
+JS
+);
+?>
 
 <?php $this->endBody() ?>
 </body>
