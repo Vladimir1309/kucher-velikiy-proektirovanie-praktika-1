@@ -155,7 +155,7 @@ $this->registerLinkTag([
                             <h3 class="trail-title"><?= Html::encode($route['title']) ?></h3>
                             <?= Html::a(
                                 '<span>Подробнее</span><svg class="trail-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg>',
-                                ['/site/about'],
+                                ['/site/index', '#' => 'trails'],
                                 ['class' => 'trail-link']
                             ) ?>
                         </div>
@@ -186,7 +186,7 @@ $this->registerLinkTag([
                                     ]) ?>
                                 </div>
                             </div>
-                            <?= Html::a('Арендовать', ['/site/contact'], ['class' => 'bike-btn']) ?>
+                            <?= Html::a('Арендовать', ['/site/index', '#' => 'booking'], ['class' => 'bike-btn']) ?>
                         </article>
                     <?php endforeach; ?>
                 </div>

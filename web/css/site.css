@@ -63,6 +63,10 @@ a.btn-mint:focus-visible, a.btn-outline:focus-visible, a.bike-btn:focus-visible,
   from { opacity: 0; }
   to { opacity: 1; }
 }
+@keyframes actionPress {
+  0%, 100% { transform: scale(1); }
+  45% { transform: scale(.96); }
+}
 .hero-cta { padding: 15px 22px; }
 .advantages-section { margin-top: 56px; }
 .advantages-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
@@ -207,3 +211,7 @@ a.btn-mint:focus-visible, a.btn-outline:focus-visible, a.bike-btn:focus-visible,
 .eco-footer-links li, .eco-footer-contacts li { margin-bottom: 8px; font-size: 14px; }
 .eco-footer a { color: rgba(255, 255, 255, 0.8); }
 .eco-footer a:hover { color: #ffffff; text-decoration: underline; }
+.btn-mint:active, .btn-outline:active, .trail-link:active, .bike-btn:active, .steps-pill:active, .banner-btn:active, .btn-eco-accent:active, .btn-eco-primary:active, .btn-eco-outline:active, .btn-eco-outline-light:active, .nav-toggle:active { animation: actionPress 180ms ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .btn-mint:active, .btn-outline:active, .trail-link:active, .bike-btn:active, .steps-pill:active, .banner-btn:active, .btn-eco-accent:active, .btn-eco-primary:active, .btn-eco-outline:active, .btn-eco-outline-light:active, .nav-toggle:active { animation: none !important; transform: none !important; }
+}
