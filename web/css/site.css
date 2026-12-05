@@ -17,6 +17,7 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 .nav-bar { min-height: 84px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .nav-content { display: flex; align-items: center; flex: 1; }
 .brand { display: inline-flex; align-items: center; gap: 9px; font-size: 18px; font-weight: 700; letter-spacing: -0.36px; color: var(--green-primary); flex-shrink: 0; }
+.brand:hover, .brand:focus-visible { color: var(--green-primary); text-decoration: none; }
 .brand-mark { width: 26px; height: 26px; flex-shrink: 0; }
 .nav-links { display: flex; align-items: center; gap: 28px; margin: 0 auto; list-style: none; }
 .nav-link { display: inline-flex; align-items: center; min-height: 32px; font-size: 14px; font-weight: 500; color: var(--green-primary); transition: color 150ms ease; }
@@ -29,9 +30,9 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 .btn-mint:active { transform: translateY(1px); }
 .btn-outline { display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; color: var(--green-primary); background-color: transparent; border: 1px solid var(--outline); border-radius: 8px; padding: 9px 16px; min-height: 38px; transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease; }
 .btn-outline:hover { border-color: var(--green-primary); color: var(--green-deep); background-color: rgba(50, 101, 52, 0.04); }
-a.btn-mint, a.btn-outline, a.bike-btn, a.steps-pill, a.banner-btn,
-a.btn-mint:hover, a.btn-outline:hover, a.bike-btn:hover, a.steps-pill:hover, a.banner-btn:hover,
-a.btn-mint:focus-visible, a.btn-outline:focus-visible, a.bike-btn:focus-visible, a.steps-pill:focus-visible, a.banner-btn:focus-visible { text-decoration: none; }
+a.btn-mint, a.btn-outline, a.bike-btn, a.steps-pill, a.banner-btn, a.trail-link,
+a.btn-mint:hover, a.btn-outline:hover, a.bike-btn:hover, a.steps-pill:hover, a.banner-btn:hover, a.trail-link:hover,
+a.btn-mint:focus-visible, a.btn-outline:focus-visible, a.bike-btn:focus-visible, a.steps-pill:focus-visible, a.banner-btn:focus-visible, a.trail-link:focus-visible { text-decoration: none; }
 .hero-section { margin-top: 56px; }
 .hero-panel { position: relative; height: 528px; border-radius: 28px; background-color: var(--bg-hero); overflow: hidden; display: flex; align-items: center; }
 .hero-media { position: absolute; inset: 0; overflow: hidden; clip-path: inset(100% 0 0 0); animation: heroReveal 800ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
@@ -81,10 +82,10 @@ a.btn-mint:focus-visible, a.btn-outline:focus-visible, a.bike-btn:focus-visible,
 .trail-card:hover .trail-photo { transform: scale(1.03); }
 .trail-body { padding: 18px 20px 24px; display: flex; flex-direction: column; align-items: flex-start; }
 .trail-title { font-size: 18px; line-height: 24px; font-weight: 600; letter-spacing: -0.18px; color: var(--green-primary); }
-.trail-link { margin-top: 14px; display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 10px 4px 0; border-radius: 8px; font-size: 14px; font-weight: 600; color: var(--green-primary); transition: color 150ms ease, background-color 180ms ease, padding-left 180ms ease; }
-.trail-link-arrow { width: 12px; height: 12px; transition: transform 250ms ease; }
+.trail-link { margin-top: 14px; display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 10px 4px 0; border-radius: 8px; font-size: 14px; font-weight: 600; color: var(--green-primary); transition: color 180ms ease, background-color 180ms ease, padding-left 180ms ease; }
+.trail-link-arrow { width: 12px; height: 12px; transition: transform 180ms ease; }
 .trail-card:hover .trail-link-arrow, .trail-link:hover .trail-link-arrow { transform: translateX(4px); }
-.trail-link:hover { background-color: var(--mint-hover); padding-left: 8px; color: var(--green-deep); }
+.trail-link:hover { background-color: var(--mint-hover); padding-left: 8px; color: var(--ink-hover); }
 .fleet-section { margin-top: 88px; }
 .fleet-heading { font-size: 32px; line-height: 39px; font-weight: 600; letter-spacing: -0.53px; color: var(--green-primary); }
 .fleet-track { margin-top: 36px; background-color: var(--bg-fleet-track); border-radius: 20px; padding: 14px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
