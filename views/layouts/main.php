@@ -40,8 +40,8 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
         'options' => ['class' => 'navbar-nav mx-auto mb-2 mb-lg-0'],
         'items' => [
             ['label' => 'Главная', 'url' => ['/site/index']],
-            ['label' => 'Каталог велосипедов', 'url' => ['/site/about']], // Внутренняя страница Yii2
-            ['label' => 'Маршруты и эко-тропы', 'url' => ['/site/index', '#' => 'routes']],
+            ['label' => 'Маршруты и эко-тропы', 'url' => ['/site/index', '#' => 'routes']],            
+            ['label' => 'Каталог велосипедов', 'url' => ['/site/index', '#' => 'fleet']], // Внутренняя страница Yii2
             ['label' => 'Как арендовать', 'url' => ['/site/index', '#' => 'how-to-rent']],
             ['label' => 'Контакты', 'url' => ['/site/contact']],
         ],
