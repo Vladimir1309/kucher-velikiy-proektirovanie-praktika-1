@@ -21,7 +21,7 @@ $config = [
         ],
         'user' => [
             'identityClass' => 'app\models\User',
-            'enableAutoLogin' => true,
+            'enableAutoLogin' => false, // был true
         ],
         'errorHandler' => [
             'errorAction' => 'site/error',

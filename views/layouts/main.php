@@ -41,8 +41,8 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
 
             <div class="nav-content" id="primary-nav">
                 <ul class="nav-links">
-                    <li><?= Html::a('Каталог', ['/site/index', '#' => 'fleet'], ['class' => 'nav-link']) ?></li>
                     <li><?= Html::a('Маршруты', ['/site/index', '#' => 'trails'], ['class' => 'nav-link']) ?></li>
+                    <li><?= Html::a('Каталог', ['/site/index', '#' => 'fleet'], ['class' => 'nav-link']) ?></li>
                     <li><?= Html::a('Как арендовать', ['/site/index', '#' => 'how-to-rent'], ['class' => 'nav-link']) ?></li>
                     <li><?= Html::a('Контакты', ['/site/index', '#' => 'contacts'], ['class' => 'nav-link']) ?></li>
                 </ul>
