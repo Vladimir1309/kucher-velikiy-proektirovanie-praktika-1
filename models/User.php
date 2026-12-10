@@ -51,10 +51,10 @@ class User extends \yii\db\ActiveRecord implements IdentityInterface
     {
         return [
             'id' => 'ID',
-            'email' => 'Email',
-            'password_hash' => 'Password Hash',
-            'phone' => 'Phone',
-            'role_id' => 'Role ID',
+            'email' => 'Почта',
+            'password_hash' => 'Пароль-Хэш',
+            'phone' => 'Телефон',
+            'role_id' => 'Айди роли',
         ];
     }
 
