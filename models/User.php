@@ -107,4 +107,13 @@ class User extends \yii\db\ActiveRecord implements IdentityInterface
     {
         return Yii::$app->security->validatePassword($password, $this->password_hash);
     }
+
+    public static function findByEmail($email)
+    {
+        return static::findOne([
+            'email' => $email,
+            // 'status' => self::STATUS_ACTIVE,
+        ]);
+    }
+
 }

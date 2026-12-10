@@ -26,7 +26,7 @@ $this->title = 'Вход';
         ],
     ]); ?>
 
-        <?= $form->field($model, 'username')->textInput(['autofocus' => true])->label('Логин') ?>
+        <?= $form->field($model, 'email')->textInput(['autofocus' => true])->label('Почта') ?>
 
         <?= $form->field($model, 'password')->passwordInput()->label('Пароль') ?>
 
