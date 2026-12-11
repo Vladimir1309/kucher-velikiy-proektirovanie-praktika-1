@@ -147,14 +147,17 @@ class RentalController extends Controller
      */
     public function actionDelete($id)
     {
-        $this->findModel($id)->delete();
+        $model = $this->findModel($id);
 
         if (!Yii::$app->user->identity->isAdmin() && $model->user_id != Yii::$app->user->id) {
-            throw new ForbiddenHttpException('Вы не можете редактировать чужую заявку.');
+            throw new ForbiddenHttpException('Вы не можете удалить чужую заявку.');
         }
+
+        $model->delete();
 
         return $this->redirect(['index']);
     }
+
 
     /**
      * Finds the Rental model based on its primary key value.

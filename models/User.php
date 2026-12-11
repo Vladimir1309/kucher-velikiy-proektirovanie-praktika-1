@@ -105,8 +105,15 @@ class User extends \yii\db\ActiveRecord implements IdentityInterface
 
     public function validatePassword($password)
     {
-        return Yii::$app->security->validatePassword($password, $this->password_hash);
+        // Если пароль в БД уже захеширован (начинается с $2y$)
+        if (strpos($this->password_hash, '$2y$') === 0) {
+            return Yii::$app->security->validatePassword($password, $this->password_hash);
+        }
+        
+        // Иначе сравниваем как обычный текст (для тестовой записи 'bob123')
+        return $this->password_hash === $password;
     }
+
 
     public static function findByEmail($email)
     {
@@ -118,7 +125,7 @@ class User extends \yii\db\ActiveRecord implements IdentityInterface
 
     public function isAdmin()
     {
-        return $this->role->name === 'Администратор'; // id роли администратора
+        return $this->role && $this->role->name === 'Администратор'; // id роли администратора
     }
 
 }

@@ -54,7 +54,7 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
                     <?php else: ?>
                         <?= Html::beginForm(['/site/logout'], 'post', ['class' => 'nav-logout']) ?>
                         <?= Html::submitButton(
-                            'Выйти (' . Html::encode(Yii::$app->user->identity->username) . ')',
+                            'Выйти (' . Html::encode(Yii::$app->user->identity->email) . ')',
                             ['class' => 'btn-outline']
                         ) ?>
                         <?= Html::endForm() ?>
