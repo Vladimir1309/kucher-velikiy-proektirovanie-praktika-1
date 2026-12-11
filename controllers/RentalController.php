@@ -8,6 +8,12 @@ use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\filters\VerbFilter;
 
+use app\models\Bike;
+use app\models\RentalStatus;
+use app\models\User;
+use yii\helpers\ArrayHelper;
+use Yii;
+
 /**
  * RentalController implements the CRUD actions for Rental model.
  */
@@ -65,20 +71,36 @@ class RentalController extends Controller
      * If creation is successful, the browser will be redirected to the 'view' page.
      * @return string|\yii\web\Response
      */
+    // public function actionCreate()
+    // {
+    //     $model = new Rental();
+
+    //     if ($this->request->isPost) {
+    //         if ($model->load($this->request->post()) && $model->save()) {
+    //             return $this->redirect(['view', 'id' => $model->id]);
+    //         }
+    //     } else {
+    //         $model->loadDefaultValues();
+    //     }
+
+    //     return $this->render('create', [
+    //         'model' => $model,
+    //     ]);
+    // }
     public function actionCreate()
     {
         $model = new Rental();
 
-        if ($this->request->isPost) {
-            if ($model->load($this->request->post()) && $model->save()) {
-                return $this->redirect(['view', 'id' => $model->id]);
-            }
-        } else {
-            $model->loadDefaultValues();
+        if ($model->load(Yii::$app->request->post()) && $model->save()) {
+            Yii::$app->session->setFlash('success', 'Заявка на аренду успешно создана.');
+            return $this->redirect(['view', 'id' => $model->id]);
         }
 
         return $this->render('create', [
             'model' => $model,
+            'bikes' => ArrayHelper::map(Bike::find()->all(), 'id', 'name'),
+            'statuses' => ArrayHelper::map(RentalStatus::find()->all(), 'id', 'status'),
+            'users' => ArrayHelper::map(User::find()->all(), 'id', 'email'),
         ]);
     }
 
@@ -93,12 +115,16 @@ class RentalController extends Controller
     {
         $model = $this->findModel($id);
 
-        if ($this->request->isPost && $model->load($this->request->post()) && $model->save()) {
+        if ($model->load(Yii::$app->request->post()) && $model->save()) {
+            Yii::$app->session->setFlash('success', 'Заявка на аренду успешно обновлена.');
             return $this->redirect(['view', 'id' => $model->id]);
         }
 
         return $this->render('update', [
             'model' => $model,
+            'bikes' => ArrayHelper::map(Bike::find()->all(), 'id', 'name'),
+            'statuses' => ArrayHelper::map(RentalStatus::find()->all(), 'id', 'status'),
+            'users' => ArrayHelper::map(User::find()->all(), 'id', 'email'),
         ]);
     }
 

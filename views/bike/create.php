@@ -5,16 +5,20 @@ use yii\helpers\Html;
 /** @var yii\web\View $this */
 /** @var app\models\Bike $model */
 
-$this->title = 'Create Bike';
-$this->params['breadcrumbs'][] = ['label' => 'Bikes', 'url' => ['index']];
+$this->title = 'Добавить велосипед';
+$this->params['breadcrumbs'][] = ['label' => 'Велосипеды', 'url' => ['index']];
 $this->params['breadcrumbs'][] = $this->title;
 ?>
 <div class="bike-create">
 
-    <h1><?= Html::encode($this->title) ?></h1>
+<h1><?= Html::encode($this->title) ?></h1>
 
-    <?= $this->render('_form', [
-        'model' => $model,
-    ]) ?>
+
+ <?= $this->render('_form', [
+    'model' => $model,
+    'types' => $types,
+    'statuses' => $statuses,
+    // 'image' => $images,
+]); ?>
 
 </div>

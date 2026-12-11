@@ -8,6 +8,12 @@ use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\filters\VerbFilter;
 
+use app\models\BikeType;
+use app\models\BikeStatus;
+use app\models\RentalStatus;
+use yii\helpers\ArrayHelper;
+use Yii;
+
 /**
  * BikeController implements the CRUD actions for Bike model.
  */
@@ -67,19 +73,33 @@ class BikeController extends Controller
      */
     public function actionCreate()
     {
+        // $types = ArrayHelper::map(BikeType::find()->all(), 'id', 'type');
+        // $statuses = ArrayHelper::map(BikeStatus::find()->all(), 'id', 'status');
+
         $model = new Bike();
 
-        if ($this->request->isPost) {
-            if ($model->load($this->request->post()) && $model->save()) {
-                return $this->redirect(['view', 'id' => $model->id]);
-            }
-        } else {
-            $model->loadDefaultValues();
+        if ($model->load(Yii::$app->request->post()) && $model->save()) {
+            Yii::$app->session->setFlash('success', 'Велосипед успешно создан.');
+            return $this->redirect(['view', 'id' => $model->id]);
         }
 
         return $this->render('create', [
             'model' => $model,
+            'types' => ArrayHelper::map(BikeType::find()->all(), 'id', 'type'),
+            'statuses' => ArrayHelper::map(BikeStatus::find()->all(), 'id', 'status'),
         ]);
+
+        // if ($this->request->isPost) {
+        //     if ($model->load($this->request->post()) && $model->save()) {
+        //         return $this->redirect(['view', 'id' => $model->id]);
+        //     }
+        // } else {
+        //     $model->loadDefaultValues();
+        // }
+
+        // return $this->render('create', [
+        //     'model' => $model,
+        // ]);
     }
 
     /**
@@ -91,16 +111,30 @@ class BikeController extends Controller
      */
     public function actionUpdate($id)
     {
+        // $types = ArrayHelper::map(BikeType::find()->all(), 'id', 'type');
+        // $statuses = ArrayHelper::map(BikeStatus::find()->all(), 'id', 'status');
+
         $model = $this->findModel($id);
 
-        if ($this->request->isPost && $model->load($this->request->post()) && $model->save()) {
+        if ($model->load(Yii::$app->request->post()) && $model->save()) {
+            Yii::$app->session->setFlash('success', 'Велосипед успешно обновлен.');
             return $this->redirect(['view', 'id' => $model->id]);
         }
 
         return $this->render('update', [
             'model' => $model,
+            'types' => ArrayHelper::map(BikeType::find()->all(), 'id', 'type'),
+            'statuses' => ArrayHelper::map(BikeStatus::find()->all(), 'id', 'status'),
         ]);
     }
+    //     if ($this->request->isPost && $model->load($this->request->post()) && $model->save()) {
+    //         return $this->redirect(['view', 'id' => $model->id]);
+    //     }
+
+    //     return $this->render('update', [
+    //         'model' => $model,
+    //     ]);
+    // }
 
     /**
      * Deletes an existing Bike model.

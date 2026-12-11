@@ -8,6 +8,12 @@ use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\filters\VerbFilter;
 
+use Yii;
+use yii\helpers\ArrayHelper;
+use app\models\Bike;
+use app\models\RentalStatus;
+use app\models\Role;
+
 /**
  * UserController implements the CRUD actions for User model.
  */
@@ -69,16 +75,14 @@ class UserController extends Controller
     {
         $model = new User();
 
-        if ($this->request->isPost) {
-            if ($model->load($this->request->post()) && $model->save()) {
-                return $this->redirect(['view', 'id' => $model->id]);
-            }
-        } else {
-            $model->loadDefaultValues();
+        if ($model->load(Yii::$app->request->post()) && $model->save()) {
+            Yii::$app->session->setFlash('success', 'Юзер успешно создан.');
+            return $this->redirect(['view', 'id' => $model->id]);
         }
-
+    
         return $this->render('create', [
             'model' => $model,
+            'roles' => ArrayHelper::map(Role::find()->all(), 'id', 'name'),
         ]);
     }
 
@@ -93,12 +97,14 @@ class UserController extends Controller
     {
         $model = $this->findModel($id);
 
-        if ($this->request->isPost && $model->load($this->request->post()) && $model->save()) {
+        if ($model->load(Yii::$app->request->post()) && $model->save()) {
+            Yii::$app->session->setFlash('success', 'Юзер успешно обновлен.');
             return $this->redirect(['view', 'id' => $model->id]);
         }
-
+    
         return $this->render('update', [
             'model' => $model,
+            'roles' => ArrayHelper::map(Role::find()->all(), 'id', 'name'),
         ]);
     }
 
