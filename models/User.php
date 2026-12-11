@@ -116,4 +116,9 @@ class User extends \yii\db\ActiveRecord implements IdentityInterface
         ]);
     }
 
+    public function isAdmin()
+    {
+        return $this->role->name === 'Администратор'; // id роли администратора
+    }
+
 }

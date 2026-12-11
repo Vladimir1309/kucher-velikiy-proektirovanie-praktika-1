@@ -12,14 +12,14 @@ use yii\widgets\ActiveForm;
 
 ?>
 
+
 <div class="rental-form">
 
     <?php $form = ActiveForm::begin(); ?>
 
-    <?= $form->field($model, 'user_id')->dropDownList(
-        $users,
-        ['prompt' => 'Выберите пользователя']
-    )->label('Пользователь') ?>
+    <?php if (Yii::$app->user->identity->isAdmin()): ?>
+        <?= $form->field($model, 'user_id')->dropDownList($users, ['prompt' => 'Выберите пользователя'])->label('Пользователь') ?>
+    <?php endif; ?>
 
     <?= $form->field($model, 'bike_id')->dropDownList(
         $bikes,
