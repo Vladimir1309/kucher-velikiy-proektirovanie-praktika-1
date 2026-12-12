@@ -84,7 +84,12 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
     <?php else: ?>
         <div class="container py-5 mt-4">
             <?php if (!empty($this->params['breadcrumbs'])): ?>
-                <?= Breadcrumbs::widget(['links' => $this->params['breadcrumbs']]) ?>
+            <?= Breadcrumbs::widget([
+                'homeLink' => (!Yii::$app->user->isGuest && Yii::$app->user->identity->isAdmin())
+                    ? ['label' => 'Главная', 'url' => ['/admin/index']]
+                    : ['label' => 'Главная', 'url' => Yii::$app->homeUrl],
+                'links' => $this->params['breadcrumbs'],
+            ]) ?>
             <?php endif ?>
             <?= Alert::widget() ?>
             <?= $content ?>
