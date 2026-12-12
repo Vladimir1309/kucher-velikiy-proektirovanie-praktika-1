@@ -90,7 +90,7 @@ $this->registerLinkTag([
                     </h1>
                     <p class="hero-subline">Комфортные велопрогулки по живописным лесным и парковым маршрутам без лишних усилий</p>
                     <div class="hero-cta-wrap">
-                        <?= Html::a('Выбрать электровелосипед', ['/site/index', '#' => 'fleet'], ['class' => 'btn-mint hero-cta']) ?>
+                        <?= Html::a('Выбрать электровелосипед', ['/site/index', '#' => 'fleet'], ['class' => 'btn-mint hero-cta pulse-button']) ?>
                     </div>
                 </div>
             </div>
