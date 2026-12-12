@@ -10,7 +10,7 @@ use yii\grid\GridView;
 /** @var app\models\RentalSearch $searchModel */
 /** @var yii\data\ActiveDataProvider $dataProvider */
 
-$this->title = 'Rentals';
+$this->title = 'Бронь';
 $this->params['breadcrumbs'][] = $this->title;
 ?>
 <div class="rental-index">
@@ -18,7 +18,7 @@ $this->params['breadcrumbs'][] = $this->title;
     <h1><?= Html::encode($this->title) ?></h1>
 
     <p>
-        <?= Html::a('Create Rental', ['create'], ['class' => 'btn btn-success']) ?>
+        <?= Html::a('Создать бронь', ['create'], ['class' => 'btn btn-success']) ?>
     </p>
 
     <?php // echo $this->render('_search', ['model' => $searchModel]); ?>

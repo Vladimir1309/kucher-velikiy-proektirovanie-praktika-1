@@ -147,19 +147,6 @@ a.btn-mint:focus-visible, a.btn-outline:focus-visible, a.bike-btn:focus-visible,
   .steps-layout { grid-template-columns: 1fr; gap: 32px; }
   .wordmark-text { font-size: 16vw; line-height: 1; letter-spacing: -0.04em; }
 }
-@media (max-width: 900px) {
-  .nav-bar { position: relative; min-height: 70px; }
-  .nav-toggle { display: flex; flex-direction: column; justify-content: center; gap: 5px; width: 42px; height: 42px; padding: 0; border: 1px solid var(--outline); border-radius: 8px; background-color: var(--white); cursor: pointer; }
-  .nav-toggle span { display: block; width: 18px; height: 2px; margin: 0 auto; background-color: var(--green-primary); }
-  .nav-toggle[aria-expanded="true"] span:first-child { transform: translateY(7px) rotate(45deg); }
-  .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
-  .nav-toggle[aria-expanded="true"] span:last-child { transform: translateY(-7px) rotate(-45deg); }
-  .nav-content { position: absolute; top: 100%; right: 0; left: 0; z-index: 10; display: flex; flex-direction: column; align-items: stretch; gap: 12px; margin: 0; padding: 14px; border: 1px solid var(--outline); border-radius: 0 0 16px 16px; background-color: var(--bg-page); box-shadow: var(--shadow-card); opacity: 0; visibility: hidden; pointer-events: none; }
-  .nav-content.is-open { opacity: 1; visibility: visible; pointer-events: auto; }
-  .nav-links { flex-direction: column; align-items: stretch; gap: 4px; margin: 0; }
-  .nav-link { padding: 8px 12px; }
-  .nav-actions { flex-wrap: wrap; gap: 12px; padding: 4px 12px 8px; }
-}
 @media (max-width: 760px) {
   .container-narrow, .container-wide, .header-container { padding-left: 16px; padding-right: 16px; }
   .hero-section { margin-top: 32px; }
@@ -244,34 +231,32 @@ body { animation: fadeIn 0.6s ease-in-out; }
 /* Шаг 3. Красный цвет для ошибок валидации (Bootstrap 4 и Bootstrap 5) */
 .help-block, .invalid-feedback { color: red; }
 
-/* Боковые отступы для шапки на средних экранах */
-.header-container { padding-left: 24px; padding-right: 24px; }
+/* Расширяем контейнер шапки, чтобы на большом экране всё помещалось в одну строку */
+.header-container { max-width: 1280px; padding-left: 24px; padding-right: 24px; }
 
-/* Аккуратное обрезание длинного email внутри кнопки "Выйти" */
-.nav-logout { max-width: 100%; }
+/* Запрещаем обрезание кнопки "Выйти" и перенос пунктов меню */
+.nav-link { white-space: nowrap; }
+.nav-actions { flex-shrink: 0; gap: 12px; }
+.nav-logout { flex-shrink: 0; }
+.nav-logout .btn-outline { white-space: nowrap; }
 
-.nav-logout .btn-outline { max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: inline-block; vertical-align: middle; }
+/* Стили бургер-меню */
+.nav-bar.is-mobile { position: relative; min-height: 70px; }
+.nav-bar.is-mobile .nav-toggle { display: flex; flex-direction: column; justify-content: center; gap: 5px; width: 42px; height: 42px; padding: 0; border: 1px solid var(--outline); border-radius: 8px; background-color: var(--white); cursor: pointer; }
+.nav-bar.is-mobile .nav-toggle span { display: block; width: 18px; height: 2px; margin: 0 auto; background-color: var(--green-primary); }
+.nav-bar.is-mobile .nav-toggle[aria-expanded="true"] span:first-child { transform: translateY(7px) rotate(45deg); }
+.nav-bar.is-mobile .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.nav-bar.is-mobile .nav-toggle[aria-expanded="true"] span:last-child { transform: translateY(-7px) rotate(-45deg); }
+.nav-bar.is-mobile .nav-content { position: absolute; top: 100%; right: 0; left: 0; z-index: 10; display: flex; flex-direction: column; align-items: stretch; gap: 12px; margin: 0; padding: 14px; border: 1px solid var(--outline); border-radius: 0 0 16px 16px; background-color: var(--bg-page); box-shadow: var(--shadow-card); opacity: 0; visibility: hidden; pointer-events: none; }
+.nav-bar.is-mobile .nav-content.is-open { opacity: 1; visibility: visible; pointer-events: auto; }
+.nav-bar.is-mobile .nav-links { flex-direction: column; align-items: stretch; gap: 4px; margin: 0; }
+.nav-bar.is-mobile .nav-link { padding: 8px 12px; }
 
-/* Компактные отступы в меню, чтобы помещался пункт "Админ-панель" */
-@media (max-width: 1240px) {
-  .nav-links {
-      gap: 16px;
-  }
-  .nav-actions {
-      gap: 10px;
-  }
-  .nav-logout .btn-outline {
-      max-width: 190px;
-  }
-}
+/* Кнопки внутри бургер-меню компактные, одинакового стиля и не растягиваются на весь экран */
+.nav-bar.is-mobile .nav-actions { flex-wrap: wrap; align-items: center; gap: 10px; padding: 8px 12px; }
+.nav-bar.is-mobile .nav-logout { width: auto; }
+.nav-bar.is-mobile .nav-logout .btn-outline { width: auto; min-height: 46px; padding: 12px 18px; border-radius: 12px; }
 
-/* На мобильных устройствах растягиваем кнопку на всю ширину меню */
-@media (max-width: 900px) {
-  .nav-logout {
-      width: 100%;
-  }
-  .nav-logout .btn-outline {
-      max-width: 100%;
-      width: 100%;
-  }
-}
+/* Перенос длинных строк (пароля и почты) в таблице пользователей */
+.user-index table { table-layout: fixed; width: 100%; }
+.user-index table td, .user-index table th { word-break: break-all; overflow-wrap: anywhere; }

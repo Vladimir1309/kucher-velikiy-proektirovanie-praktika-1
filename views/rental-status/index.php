@@ -10,7 +10,7 @@ use yii\grid\GridView;
 /** @var app\models\RentalStatusSearch $searchModel */
 /** @var yii\data\ActiveDataProvider $dataProvider */
 
-$this->title = 'Rental Statuses';
+$this->title = 'Статус аренды';
 $this->params['breadcrumbs'][] = $this->title;
 ?>
 <div class="rental-status-index">
@@ -18,7 +18,7 @@ $this->params['breadcrumbs'][] = $this->title;
     <h1><?= Html::encode($this->title) ?></h1>
 
     <p>
-        <?= Html::a('Create Rental Status', ['create'], ['class' => 'btn btn-success']) ?>
+        <?= Html::a('Создать статус аренды', ['create'], ['class' => 'btn btn-success']) ?>
     </p>
 
     <?php // echo $this->render('_search', ['model' => $searchModel]); ?>

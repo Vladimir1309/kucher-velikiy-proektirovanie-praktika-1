@@ -24,7 +24,7 @@ $this->title = 'Административная панель';
         </div>
 
         <div class="col-md-4 mb-3">
-            <?= Html::a('Электровелосипеды', ['/bike/index'], ['class' => 'btn btn-primary btn-lg w-100']) ?>
+            <?= Html::a('Велосипеды', ['/bike/index'], ['class' => 'btn btn-primary btn-lg w-100']) ?>
         </div>
 
         <div class="col-md-4 mb-3">

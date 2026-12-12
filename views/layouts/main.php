@@ -130,8 +130,36 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
 <?php
 $this->registerJs(<<<'JS'
 (function () {
+    var navBar = document.querySelector('.nav-bar');
+    var brand = document.querySelector('.brand');
+    var navActions = document.querySelector('.nav-actions');
     var toggle = document.querySelector('.nav-toggle');
     var menu = document.getElementById('primary-nav');
+
+    function checkHeaderFit() {
+        if (!navBar || !brand || !navActions) return;
+        navBar.classList.remove('is-mobile');
+
+        var leftMargin = brand.getBoundingClientRect().left;
+        var rightMargin = document.documentElement.clientWidth - navActions.getBoundingClientRect().right;
+        var minSideGap = Math.max(leftMargin, 24);
+
+        if (rightMargin < minSideGap  - 2) {
+            navBar.classList.add('is-mobile');
+        } else if (toggle && menu) {
+            toggle.setAttribute('aria-expanded', 'false');
+            toggle.setAttribute('aria-label', 'Открыть меню');
+            menu.classList.remove('is-open');
+        }
+    }
+
+    window.addEventListener('resize', checkHeaderFit);
+    window.addEventListener('load', checkHeaderFit);
+    if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(checkHeaderFit);
+    }
+    checkHeaderFit();
+
     if (!toggle || !menu) return;
 
     toggle.addEventListener('click', function () {
@@ -152,6 +180,7 @@ $this->registerJs(<<<'JS'
 JS
 );
 ?>
+
 
 <?php $this->endBody() ?>
 </body>

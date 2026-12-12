@@ -5,7 +5,7 @@ use yii\helpers\Html;
 /** @var yii\web\View $this */
 /** @var app\models\BikeStatus $model */
 
-$this->title = 'Create Bike Status';
+$this->title = 'Создать статус велосипеда';
 $this->params['breadcrumbs'][] = ['label' => 'Bike Statuses', 'url' => ['index']];
 $this->params['breadcrumbs'][] = $this->title;
 ?>

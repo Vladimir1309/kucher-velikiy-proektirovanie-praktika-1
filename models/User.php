@@ -52,7 +52,7 @@ class User extends \yii\db\ActiveRecord implements IdentityInterface
         return [
             'id' => 'ID',
             'email' => 'Почта',
-            'password_hash' => 'Пароль-Хэш',
+            'password_hash' => 'Пароль',
             'phone' => 'Телефон',
             'role_id' => 'Айди роли',
         ];
@@ -126,6 +126,23 @@ class User extends \yii\db\ActiveRecord implements IdentityInterface
     public function isAdmin()
     {
         return $this->role && $this->role->name === 'Администратор'; // id роли администратора
+    }
+
+    public function beforeSave($insert)
+    {
+        if (!parent::beforeSave($insert)) {
+            return false;
+        }
+
+        // Хешируем пароль только если это новый пользователь или поле password_hash было изменено
+        if ($insert || $this->isAttributeChanged('password_hash')) {
+            // Защита от повторного хеширования, если пароль уже захеширован (например, при регистрации через SignupForm)
+            if (strpos($this->password_hash, '$2y$') !== 0) {
+                $this->password_hash = Yii::$app->security->generatePasswordHash($this->password_hash);
+            }
+        }
+
+        return true;
     }
 
 }
