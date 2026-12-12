@@ -9,6 +9,8 @@ use yii\web\Response;
 use yii\filters\VerbFilter;
 use app\models\LoginForm;
 use app\models\ContactForm;
+use app\models\SignupForm;
+use app\models\Bike;
 
 class SiteController extends Controller
 {
@@ -61,8 +63,13 @@ class SiteController extends Controller
      */
     public function actionIndex()
     {
-        return $this->render('index');
+        $bikes = Bike::find()->with('type')->all();
+
+        return $this->render('index', [
+            'bikes' => $bikes,
+        ]);
     }
+
 
     /**
      * Login action.
@@ -82,6 +89,25 @@ class SiteController extends Controller
 
         $model->password = '';
         return $this->render('login', [
+            'model' => $model,
+        ]);
+    }
+
+    public function actionSignup()
+    {
+        if (!Yii::$app->user->isGuest) {
+            return $this->goHome();
+        }
+
+        $model = new SignupForm();
+        if ($model->load(Yii::$app->request->post()) && $user = $model->signup()) {
+            if (Yii::$app->user->login($user)) {
+                Yii::$app->session->setFlash('success', 'Регистрация прошла успешно!');
+                return $this->goHome();
+            }
+        }
+
+        return $this->render('signup', [
             'model' => $model,
         ]);
     }

@@ -52,10 +52,11 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
                 </ul>
 
                 <div class="nav-actions">
-                    <?= Html::a('Забронировать', ['/site/index', '#' => 'booking'], ['class' => 'btn-mint']) ?>
-                    <?php if (Yii::$app->user->isGuest): ?>
-                        <?= Html::a('Войти', ['/site/login'], ['class' => 'btn-outline']) ?>
-                    <?php else: ?>
+                <?= Html::a('Забронировать', ['/rental/create'], ['class' => 'btn-mint']) ?>
+                <?php if (Yii::$app->user->isGuest): ?>
+                    <?= Html::a('Войти', ['/site/login'], ['class' => 'btn-outline']) ?>
+                    <?= Html::a('Регистрация', ['/site/signup'], ['class' => 'btn-outline']) ?>
+                <?php else: ?>
                         <?= Html::beginForm(['/site/logout'], 'post', ['class' => 'nav-logout']) ?>
                         <?= Html::submitButton(
                             'Выйти (' . Html::encode(Yii::$app->user->identity->email) . ')',

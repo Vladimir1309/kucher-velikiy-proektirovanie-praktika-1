@@ -25,38 +25,38 @@ $routes = [
     ],
 ];
 
-$bikes = [
-    [
-        'title' => 'Городской',
-        'specs' => 'До 60 км · 25 км/ч',
-        'img' => '@web/images/bike-city-black.jpg',
-        'alt' => 'Матовый чёрный городской электровелосипед с низкой рамой',
-    ],
-    [
-        'title' => 'Горный',
-        'specs' => 'До 80 км · 28 км/ч',
-        'img' => '@web/images/bike-mountain.jpg',
-        'alt' => 'Серебристо-серый горный электровелосипед с амортизационной вилкой',
-    ],
-    [
-        'title' => 'Гибрид',
-        'specs' => 'До 70 км · 25 км/ч',
-        'img' => '@web/images/bike-hybrid.jpg',
-        'alt' => 'Тёмно-зелёный гибридный электровелосипед',
-    ],
-    [
-        'title' => 'Городской',
-        'specs' => 'До 60 км · 25 км/ч',
-        'img' => '@web/images/bike-city-blue.jpg',
-        'alt' => 'Тёмно-синий городской электровелосипед',
-    ],
-    [
-        'title' => 'Трассовый',
-        'specs' => 'До 70 км · 25 км/ч',
-        'img' => '@web/images/bike-road.jpg',
-        'alt' => 'Белый трассовый электровелосипед',
-    ],
-];
+// $bikes = [
+//     [
+//         'title' => 'Городской',
+//         'specs' => 'До 60 км · 25 км/ч',
+//         'img' => '@web/images/bike-city-black.jpg',
+//         'alt' => 'Матовый чёрный городской электровелосипед с низкой рамой',
+//     ],
+//     [
+//         'title' => 'Горный',
+//         'specs' => 'До 80 км · 28 км/ч',
+//         'img' => '@web/images/bike-mountain.jpg',
+//         'alt' => 'Серебристо-серый горный электровелосипед с амортизационной вилкой',
+//     ],
+//     [
+//         'title' => 'Гибрид',
+//         'specs' => 'До 70 км · 25 км/ч',
+//         'img' => '@web/images/bike-hybrid.jpg',
+//         'alt' => 'Тёмно-зелёный гибридный электровелосипед',
+//     ],
+//     [
+//         'title' => 'Городской',
+//         'specs' => 'До 60 км · 25 км/ч',
+//         'img' => '@web/images/bike-city-blue.jpg',
+//         'alt' => 'Тёмно-синий городской электровелосипед',
+//     ],
+//     [
+//         'title' => 'Трассовый',
+//         'specs' => 'До 70 км · 25 км/ч',
+//         'img' => '@web/images/bike-road.jpg',
+//         'alt' => 'Белый трассовый электровелосипед',
+//     ],
+// ];
 ?>
 
 <?php
@@ -170,25 +170,26 @@ $this->registerLinkTag([
             <h2 class="fleet-heading">Популярные модели<br>электровелосипедов</h2>
             <div class="fleet-track">
                 <div class="fleet-row">
-                    <?php foreach ($bikes as $bike): ?>
-                        <article class="bike-card reveal-fleet">
-                            <div class="bike-top">
-                                <div class="bike-info">
-                                    <h3 class="bike-name"><?= Html::encode($bike['title']) ?></h3>
-                                    <p class="bike-spec"><?= Html::encode($bike['specs']) ?></p>
-                                </div>
-                                <div class="bike-photo-wrap">
-                                    <?= Html::img($bike['img'], [
-                                        'alt' => $bike['alt'],
-                                        'class' => 'bike-photo',
-                                        'width' => 172,
-                                        'height' => 196,
-                                    ]) ?>
-                                </div>
-                            </div>
-                            <?= Html::a('Арендовать', ['/site/index', '#' => 'booking'], ['class' => 'bike-btn']) ?>
-                        </article>
-                    <?php endforeach; ?>
+                <?php foreach ($bikes as $bike): ?>
+                    <article class="bike-card reveal-fleet">
+                    <div class="bike-top">
+                    <div class="bike-info">
+                        <h3 class="bike-name"><?= Html::encode($bike->name) ?></h3>
+                        <p class="bike-spec"><?= Html::encode($bike->type->type ?? '') ?></p>
+                    </div>
+                    <div class="bike-photo-wrap">
+                <?= Html::img('@web/' . ($bike->image ?: 'images/bike-city-black.jpg'), [
+                    'alt' => $bike->name,
+                    'class' => 'bike-photo',
+                    'width' => 172,
+                    'height' => 196,
+                ]) ?>
+            </div>
+        </div>
+        <?= Html::a('Арендовать', ['/rental/create', 'bike_id' => $bike->id], ['class' => 'bike-btn']) ?>
+    </article>
+<?php endforeach; ?>
+
                 </div>
             </div>
         </div>
@@ -233,7 +234,7 @@ $this->registerLinkTag([
                         </ol>
                     </div>
                     <div class="steps-pill-wrap">
-                        <?= Html::a('Все этапы аренды', ['/site/index', '#' => 'booking'], ['class' => 'steps-pill']) ?>
+                        <?= Html::a('Оформить заявку', ['/rental/create'], ['class' => 'steps-pill']) ?>
                     </div>
                 </div>
             </div>

@@ -38,6 +38,9 @@ $this->title = 'Вход';
             <div class="offset-lg-1 col-lg-11">
                 <?= Html::submitButton('Войти', ['class' => 'btn btn-primary', 'name' => 'login-button']) ?>
             </div>
+            <div class="offset-lg-1 mt-3">
+                Нет аккаунта? <?= Html::a('Зарегистрироваться', ['/site/signup']) ?>
+            </div>
         </div>
 
     <?php ActiveForm::end(); ?>

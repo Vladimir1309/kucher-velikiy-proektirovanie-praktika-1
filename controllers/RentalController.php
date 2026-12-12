@@ -89,9 +89,13 @@ class RentalController extends Controller
     //         'model' => $model,
     //     ]);
     // }
-    public function actionCreate()
+    public function actionCreate($bike_id = null)
     {
         $model = new Rental();
+
+        if ($bike_id !== null) {
+            $model->bike_id = (int)$bike_id;
+        }
 
         if (!Yii::$app->user->identity->isAdmin()) {
             $model->user_id = Yii::$app->user->id;

@@ -243,3 +243,35 @@ body { animation: fadeIn 0.6s ease-in-out; }
 
 /* Шаг 3. Красный цвет для ошибок валидации (Bootstrap 4 и Bootstrap 5) */
 .help-block, .invalid-feedback { color: red; }
+
+/* Боковые отступы для шапки на средних экранах */
+.header-container { padding-left: 24px; padding-right: 24px; }
+
+/* Аккуратное обрезание длинного email внутри кнопки "Выйти" */
+.nav-logout { max-width: 100%; }
+
+.nav-logout .btn-outline { max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: inline-block; vertical-align: middle; }
+
+/* Компактные отступы в меню, чтобы помещался пункт "Админ-панель" */
+@media (max-width: 1240px) {
+  .nav-links {
+      gap: 16px;
+  }
+  .nav-actions {
+      gap: 10px;
+  }
+  .nav-logout .btn-outline {
+      max-width: 190px;
+  }
+}
+
+/* На мобильных устройствах растягиваем кнопку на всю ширину меню */
+@media (max-width: 900px) {
+  .nav-logout {
+      width: 100%;
+  }
+  .nav-logout .btn-outline {
+      max-width: 100%;
+      width: 100%;
+  }
+}
