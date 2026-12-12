@@ -24,6 +24,7 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
     <?php $this->head() ?>
 </head>
 <body class="d-flex flex-column h-100 eco-body">
+    
 <?php $this->beginBody() ?>
 
 <header id="header" class="site-header">
@@ -45,6 +46,9 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
                     <li><?= Html::a('Каталог', ['/site/index', '#' => 'fleet'], ['class' => 'nav-link']) ?></li>
                     <li><?= Html::a('Как арендовать', ['/site/index', '#' => 'how-to-rent'], ['class' => 'nav-link']) ?></li>
                     <li><?= Html::a('Контакты', ['/site/index', '#' => 'contacts'], ['class' => 'nav-link']) ?></li>
+                    <?php if (!Yii::$app->user->isGuest && Yii::$app->user->identity->isAdmin()): ?>
+                        <li><?= Html::a('Админ-панель', ['/admin/index'], ['class' => 'nav-link']) ?></li>
+                    <?php endif; ?> 
                 </ul>
 
                 <div class="nav-actions">
@@ -67,6 +71,14 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
 
 <main id="main" class="flex-shrink-0 eco-main" role="main">
     <?php if (Yii::$app->controller->id === 'site' && Yii::$app->controller->action->id === 'index'): ?>
+        <?php foreach (Yii::$app->session->getAllFlashes() as $type => $messages): ?>
+            <?php foreach ((array)$messages as $message): ?>
+                <div class="alert alert-<?= $type === 'error' ? 'danger' : 'success' ?>">
+                    <?= Html::encode($message) ?>
+                </div>
+            <?php endforeach; ?>
+        <?php endforeach; ?>
+
         <?= $content ?>
     <?php else: ?>
         <div class="container py-5 mt-4">
