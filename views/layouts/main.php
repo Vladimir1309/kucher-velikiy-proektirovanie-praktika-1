@@ -42,10 +42,10 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
 
             <div class="nav-content" id="primary-nav">
                 <ul class="nav-links">
-                    <li><?= Html::a('Маршруты', ['/site/index', '#' => 'trails'], ['class' => 'nav-link']) ?></li>
-                    <li><?= Html::a('Каталог', ['/site/index', '#' => 'fleet'], ['class' => 'nav-link']) ?></li>
-                    <li><?= Html::a('Как арендовать', ['/site/index', '#' => 'how-to-rent'], ['class' => 'nav-link']) ?></li>
-                    <li><?= Html::a('Контакты', ['/site/index', '#' => 'contacts'], ['class' => 'nav-link']) ?></li>
+                    <li><?= Html::a('Маршруты', ['/', '#' => 'trails'], ['class' => 'nav-link']) ?></li>
+                    <li><?= Html::a('Каталог', ['/', '#' => 'fleet'], ['class' => 'nav-link']) ?></li>
+                    <li><?= Html::a('Как арендовать', ['/', '#' => 'how-to-rent'], ['class' => 'nav-link']) ?></li>
+                    <li><?= Html::a('Контакты', ['/', '#' => 'contacts'], ['class' => 'nav-link']) ?></li>
                     <?php if (!Yii::$app->user->isGuest && Yii::$app->user->identity->isAdmin()): ?>
                         <li><?= Html::a('Админ-панель', ['/admin/index'], ['class' => 'nav-link']) ?></li>
                     <?php endif; ?> 
@@ -108,10 +108,10 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
             <div class="col-lg-3 col-md-6">
                 <h5 class="eco-footer-heading">Навигация</h5>
                 <ul class="list-unstyled eco-footer-links">
-                    <li><?= Html::a('Каталог', ['/site/about']) ?></li>
-                    <li><?= Html::a('Маршруты', ['/site/index', '#' => 'routes']) ?></li>
-                    <li><?= Html::a('Как арендовать', ['/site/index', '#' => 'how-to-rent']) ?></li>
-                    <li><?= Html::a('Контакты', ['/site/contact']) ?></li>
+                    <li><?= Html::a('Каталог', ['/', '#' => 'fleet']) ?></li>
+                    <li><?= Html::a('Маршруты', ['/', '#' => 'routes']) ?></li>
+                    <li><?= Html::a('Как арендовать', ['/', '#' => 'how-to-rent']) ?></li>
+                    <li><?= Html::a('Контакты', ['/', '#' => 'eco-footer-heading']) ?></li>
                 </ul>
             </div>
 

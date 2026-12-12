@@ -90,7 +90,7 @@ $this->registerLinkTag([
                     </h1>
                     <p class="hero-subline">Комфортные велопрогулки по живописным лесным и парковым маршрутам без лишних усилий</p>
                     <div class="hero-cta-wrap">
-                        <?= Html::a('Выбрать электровелосипед', ['/site/index', '#' => 'fleet'], ['class' => 'btn-mint hero-cta pulse-button']) ?>
+                        <?= Html::a('Выбрать электровелосипед', ['/', '#' => 'fleet'], ['class' => 'btn-mint hero-cta pulse-button']) ?>
                     </div>
                 </div>
             </div>
@@ -155,7 +155,7 @@ $this->registerLinkTag([
                             <h3 class="trail-title"><?= Html::encode($route['title']) ?></h3>
                             <?= Html::a(
                                 '<span>Подробнее</span><svg class="trail-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg>',
-                                ['/site/index', '#' => 'trails'],
+                                ['/', '#' => 'trails'],
                                 ['class' => 'trail-link']
                             ) ?>
                         </div>
@@ -256,7 +256,7 @@ $this->registerLinkTag([
                 <div class="banner-copy">
                     <h2 class="banner-heading">Готовы к прогулке<br>на свежем воздухе?</h2>
                     <p class="banner-text">Выберите электровелосипед, забронируйте онлайн<br>и отправляйтесь в путешествие по эко-тропам</p>
-                    <?= Html::a('Смотреть', ['/site/index', '#' => 'fleet'], ['class' => 'banner-btn']) ?>
+                    <?= Html::a('Смотреть', ['/', '#' => 'fleet'], ['class' => 'banner-btn']) ?>
                 </div>
             </div>
         </div>
