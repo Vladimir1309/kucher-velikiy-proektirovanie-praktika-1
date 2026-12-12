@@ -39,34 +39,65 @@ class BikeSearch extends Bike
      *
      * @return ActiveDataProvider
      */
-    public function search($params, $formName = null)
-    {
-        $query = Bike::find();
+    // public function search($params, $formName = null)
+    // {
+    //     $query = Bike::find();
 
-        // add conditions that should always apply here
+    //     // add conditions that should always apply here
 
-        $dataProvider = new ActiveDataProvider([
-            'query' => $query,
-        ]);
+    //     $dataProvider = new ActiveDataProvider([
+    //         'query' => $query,
+    //     ]);
 
-        $this->load($params, $formName);
+    //     $this->load($params, $formName);
 
-        if (!$this->validate()) {
-            // uncomment the following line if you do not want to return any records when validation fails
-            // $query->where('0=1');
-            return $dataProvider;
-        }
+    //     if (!$this->validate()) {
+    //         // uncomment the following line if you do not want to return any records when validation fails
+    //         // $query->where('0=1');
+    //         return $dataProvider;
+    //     }
 
-        // grid filtering conditions
-        $query->andFilterWhere([
-            'id' => $this->id,
-            'type_id' => $this->type_id,
-            'status_id' => $this->status_id,
-        ]);
+    //     // grid filtering conditions
+    //     $query->andFilterWhere([
+    //         'id' => $this->id,
+    //         'type_id' => $this->type_id,
+    //         'status_id' => $this->status_id,
+    //     ]);
 
-        $query->andFilterWhere(['like', 'name', $this->name])
-            ->andFilterWhere(['like', 'image', $this->image]);
+    //     $query->andFilterWhere(['like', 'name', $this->name])
+    //         ->andFilterWhere(['like', 'image', $this->image]);
 
+    //     return $dataProvider;
+    // }
+
+    public function search($params)
+{
+    $query = Bike::find();
+
+    $dataProvider = new ActiveDataProvider([
+        'query' => $query,
+    ]);
+
+    $this->load($params);
+
+    if (!$this->validate()) {
         return $dataProvider;
     }
+
+    // Фильтрация по роли
+    $currentUser = Yii::$app->user->identity;
+    if ($currentUser && !$currentUser->isAdmin()) {
+        // Обычный пользователь видит только свои заявки
+        $query->andWhere(['user_id' => $currentUser->id]);
+    }
+
+    $query->andFilterWhere([
+        'id' => $this->id,
+        'name' => $this->name,
+        'type_id' => $this->type_id,
+        'status_id' => $this->status_id,
+    ]);
+
+    return $dataProvider;
+}
 }

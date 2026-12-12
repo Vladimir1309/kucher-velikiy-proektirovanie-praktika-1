@@ -13,6 +13,8 @@ use app\models\BikeStatus;
 use app\models\RentalStatus;
 use yii\helpers\ArrayHelper;
 use Yii;
+use yii\web\ForbiddenHttpException;
+use yii\filters\AccessControl;
 
 /**
  * BikeController implements the CRUD actions for Bike model.
@@ -22,20 +24,35 @@ class BikeController extends Controller
     /**
      * @inheritDoc
      */
+    // public function behaviors()
+    // {
+    //     return array_merge(
+    //         parent::behaviors(),
+    //         [
+    //             'verbs' => [
+    //                 'class' => VerbFilter::className(),
+    //                 'actions' => [
+    //                     'delete' => ['POST'],
+    //                 ],
+    //             ],
+    //         ]
+    //     );
+    // }
     public function behaviors()
     {
-        return array_merge(
-            parent::behaviors(),
-            [
-                'verbs' => [
-                    'class' => VerbFilter::className(),
-                    'actions' => [
-                        'delete' => ['POST'],
-                    ],
+    return [
+        'access' => [
+            'class' => AccessControl::class,
+            'rules' => [
+                [
+                    'allow' => true,
+                    'roles' => ['@'], // только авторизованные
                 ],
-            ]
-        );
+            ],
+        ],
+    ];
     }
+
 
     /**
      * Lists all Bike models.
@@ -116,6 +133,10 @@ class BikeController extends Controller
 
         $model = $this->findModel($id);
 
+        if (!Yii::$app->user->identity->isAdmin() && $model->user_id != Yii::$app->user->id) {
+            throw new ForbiddenHttpException('Вы не можете редактировать чужую заявку.');
+        }
+
         if ($model->load(Yii::$app->request->post()) && $model->save()) {
             Yii::$app->session->setFlash('success', 'Велосипед успешно обновлен.');
             return $this->redirect(['view', 'id' => $model->id]);
@@ -146,6 +167,12 @@ class BikeController extends Controller
     public function actionDelete($id)
     {
         $this->findModel($id)->delete();
+
+        if (!Yii::$app->user->identity->isAdmin() && $model->user_id != Yii::$app->user->id) {
+            throw new ForbiddenHttpException('Вы не можете удалить чужую заявку.');
+        }
+
+        $model->delete();
 
         return $this->redirect(['index']);
     }

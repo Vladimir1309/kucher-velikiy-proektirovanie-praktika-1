@@ -7,6 +7,8 @@ use app\models\BikeTypeSearch;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\filters\VerbFilter;
+use yii\web\ForbiddenHttpException;
+use yii\filters\AccessControl;
 
 /**
  * BikeTypeController implements the CRUD actions for BikeType model.
@@ -16,20 +18,35 @@ class BikeTypeController extends Controller
     /**
      * @inheritDoc
      */
+    // public function behaviors()
+    // {
+    //     return array_merge(
+    //         parent::behaviors(),
+    //         [
+    //             'verbs' => [
+    //                 'class' => VerbFilter::className(),
+    //                 'actions' => [
+    //                     'delete' => ['POST'],
+    //                 ],
+    //             ],
+    //         ]
+    //     );
+    // }
     public function behaviors()
-    {
-        return array_merge(
-            parent::behaviors(),
-            [
-                'verbs' => [
-                    'class' => VerbFilter::className(),
-                    'actions' => [
-                        'delete' => ['POST'],
-                    ],
+{
+    return [
+        'access' => [
+            'class' => AccessControl::class,
+            'rules' => [
+                [
+                    'allow' => true,
+                    'roles' => ['@'], // только авторизованные
                 ],
-            ]
-        );
-    }
+            ],
+        ],
+    ];
+}
+
 
     /**
      * Lists all BikeType models.
@@ -69,17 +86,32 @@ class BikeTypeController extends Controller
     {
         $model = new BikeType();
 
-        if ($this->request->isPost) {
-            if ($model->load($this->request->post()) && $model->save()) {
-                return $this->redirect(['view', 'id' => $model->id]);
-            }
-        } else {
-            $model->loadDefaultValues();
+        if (!Yii::$app->user->identity->isAdmin()) {
+            $model->user_id = Yii::$app->user->id;
         }
-
+    
+        if ($model->load(Yii::$app->request->post()) && $model->save()) {
+            Yii::$app->session->setFlash('success', 'Тип велосипеда успешно создан.');
+            return $this->redirect(['view', 'id' => $model->id]);
+        }
+    
         return $this->render('create', [
             'model' => $model,
+            'types' => ArrayHelper::map(Bike::find()->all(), 'id', 'type'),
+            'descriptions' => ArrayHelper::map(RentalStatus::find()->all(), 'id', 'description'),
         ]);
+
+        // if ($this->request->isPost) {
+        //     if ($model->load($this->request->post()) && $model->save()) {
+        //         return $this->redirect(['view', 'id' => $model->id]);
+        //     }
+        // } else {
+        //     $model->loadDefaultValues();
+        // }
+
+        // return $this->render('create', [
+        //     'model' => $model,
+        // ]);
     }
 
     /**
@@ -92,6 +124,10 @@ class BikeTypeController extends Controller
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
+
+        if (!Yii::$app->user->identity->isAdmin() && $model->user_id != Yii::$app->user->id) {
+            throw new ForbiddenHttpException('Вы не можете редактировать чужую заявку.');
+        }
 
         if ($this->request->isPost && $model->load($this->request->post()) && $model->save()) {
             return $this->redirect(['view', 'id' => $model->id]);
@@ -112,6 +148,12 @@ class BikeTypeController extends Controller
     public function actionDelete($id)
     {
         $this->findModel($id)->delete();
+
+        if (!Yii::$app->user->identity->isAdmin() && $model->user_id != Yii::$app->user->id) {
+            throw new ForbiddenHttpException('Вы не можете удалить чужую заявку.');
+        }
+
+        $model->delete();
 
         return $this->redirect(['index']);
     }

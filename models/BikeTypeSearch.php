@@ -39,32 +39,62 @@ class BikeTypeSearch extends BikeType
      *
      * @return ActiveDataProvider
      */
-    public function search($params, $formName = null)
+    // public function search($params, $formName = null)
+    // {
+    //     $query = BikeType::find();
+
+    //     // add conditions that should always apply here
+
+    //     $dataProvider = new ActiveDataProvider([
+    //         'query' => $query,
+    //     ]);
+
+    //     $this->load($params, $formName);
+
+    //     if (!$this->validate()) {
+    //         // uncomment the following line if you do not want to return any records when validation fails
+    //         // $query->where('0=1');
+    //         return $dataProvider;
+    //     }
+
+    //     // grid filtering conditions
+    //     $query->andFilterWhere([
+    //         'id' => $this->id,
+    //     ]);
+
+    //     $query->andFilterWhere(['like', 'type', $this->type])
+    //         ->andFilterWhere(['like', 'description', $this->description]);
+
+    //     return $dataProvider;
+    // }
+    
+    public function search($params)
     {
-        $query = BikeType::find();
+    $query = BikeType::find();
 
-        // add conditions that should always apply here
+    $dataProvider = new ActiveDataProvider([
+        'query' => $query,
+    ]);
 
-        $dataProvider = new ActiveDataProvider([
-            'query' => $query,
-        ]);
+    $this->load($params);
 
-        $this->load($params, $formName);
-
-        if (!$this->validate()) {
-            // uncomment the following line if you do not want to return any records when validation fails
-            // $query->where('0=1');
-            return $dataProvider;
-        }
-
-        // grid filtering conditions
-        $query->andFilterWhere([
-            'id' => $this->id,
-        ]);
-
-        $query->andFilterWhere(['like', 'type', $this->type])
-            ->andFilterWhere(['like', 'description', $this->description]);
-
+    if (!$this->validate()) {
         return $dataProvider;
+    }
+
+    // Фильтрация по роли
+    $currentUser = Yii::$app->user->identity;
+    if ($currentUser && !$currentUser->isAdmin()) {
+        // Обычный пользователь видит только свои заявки
+        $query->andWhere(['user_id' => $currentUser->id]);
+    }
+
+    $query->andFilterWhere([
+        'id' => $this->id,
+        'type' => $this->type,
+        'description' => $this->description,
+    ]);
+
+    return $dataProvider;
     }
 }

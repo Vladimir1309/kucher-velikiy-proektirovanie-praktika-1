@@ -13,6 +13,8 @@ use yii\helpers\ArrayHelper;
 use app\models\Bike;
 use app\models\RentalStatus;
 use app\models\Role;
+use yii\web\ForbiddenHttpException;
+use yii\filters\AccessControl;
 
 /**
  * UserController implements the CRUD actions for User model.
@@ -22,20 +24,35 @@ class UserController extends Controller
     /**
      * @inheritDoc
      */
+    // public function behaviors()
+    // {
+    //     return array_merge(
+    //         parent::behaviors(),
+    //         [
+    //             'verbs' => [
+    //                 'class' => VerbFilter::className(),
+    //                 'actions' => [
+    //                     'delete' => ['POST'],
+    //                 ],
+    //             ],
+    //         ]
+    //     );
+    // }
     public function behaviors()
-    {
-        return array_merge(
-            parent::behaviors(),
-            [
-                'verbs' => [
-                    'class' => VerbFilter::className(),
-                    'actions' => [
-                        'delete' => ['POST'],
-                    ],
+{
+    return [
+        'access' => [
+            'class' => AccessControl::class,
+            'rules' => [
+                [
+                    'allow' => true,
+                    'roles' => ['@'], // только авторизованные
                 ],
-            ]
-        );
-    }
+            ],
+        ],
+    ];
+}
+
 
     /**
      * Lists all User models.
@@ -75,6 +92,10 @@ class UserController extends Controller
     {
         $model = new User();
 
+        if (!Yii::$app->user->identity->isAdmin()) {
+            $model->user_id = Yii::$app->user->id;
+        }
+    
         if ($model->load(Yii::$app->request->post()) && $model->save()) {
             Yii::$app->session->setFlash('success', 'Юзер успешно создан.');
             return $this->redirect(['view', 'id' => $model->id]);
@@ -82,8 +103,20 @@ class UserController extends Controller
     
         return $this->render('create', [
             'model' => $model,
-            'roles' => ArrayHelper::map(Role::find()->all(), 'id', 'name'),
+            'emails' => ArrayHelper::map(Bike::find()->all(), 'id', 'email'),
+            'passwords' => ArrayHelper::map(RentalStatus::find()->all(), 'id', 'passwords'),
+            'phone' => ArrayHelper::map(User::find()->all(), 'id', 'email'),
         ]);
+
+        // if ($model->load(Yii::$app->request->post()) && $model->save()) {
+        //     Yii::$app->session->setFlash('success', 'Юзер успешно создан.');
+        //     return $this->redirect(['view', 'id' => $model->id]);
+        // }
+    
+        // return $this->render('create', [
+        //     'model' => $model,
+        //     'roles' => ArrayHelper::map(Role::find()->all(), 'id', 'name'),
+        // ]);
     }
 
     /**
@@ -96,6 +129,10 @@ class UserController extends Controller
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
+
+        if (!Yii::$app->user->identity->isAdmin() && $model->user_id != Yii::$app->user->id) {
+            throw new ForbiddenHttpException('Вы не можете редактировать чужую заявку.');
+        }
 
         if ($model->load(Yii::$app->request->post()) && $model->save()) {
             Yii::$app->session->setFlash('success', 'Юзер успешно обновлен.');
@@ -118,6 +155,12 @@ class UserController extends Controller
     public function actionDelete($id)
     {
         $this->findModel($id)->delete();
+
+        if (!Yii::$app->user->identity->isAdmin() && $model->user_id != Yii::$app->user->id) {
+            throw new ForbiddenHttpException('Вы не можете удалить чужую заявку.');
+        }
+
+        $model->delete();
 
         return $this->redirect(['index']);
     }

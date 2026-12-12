@@ -39,31 +39,60 @@ class BikeStatusSearch extends BikeStatus
      *
      * @return ActiveDataProvider
      */
-    public function search($params, $formName = null)
+    // public function search($params, $formName = null)
+    // {
+    //     $query = BikeStatus::find();
+
+    //     // add conditions that should always apply here
+
+    //     $dataProvider = new ActiveDataProvider([
+    //         'query' => $query,
+    //     ]);
+
+    //     $this->load($params, $formName);
+
+    //     if (!$this->validate()) {
+    //         // uncomment the following line if you do not want to return any records when validation fails
+    //         // $query->where('0=1');
+    //         return $dataProvider;
+    //     }
+
+    //     // grid filtering conditions
+    //     $query->andFilterWhere([
+    //         'id' => $this->id,
+    //     ]);
+
+    //     $query->andFilterWhere(['like', 'status', $this->status]);
+
+    //     return $dataProvider;
+    // }
+
+    public function search($params)
     {
-        $query = BikeStatus::find();
+    $query = BikeStatus::find();
 
-        // add conditions that should always apply here
+    $dataProvider = new ActiveDataProvider([
+        'query' => $query,
+    ]);
 
-        $dataProvider = new ActiveDataProvider([
-            'query' => $query,
-        ]);
+    $this->load($params);
 
-        $this->load($params, $formName);
-
-        if (!$this->validate()) {
-            // uncomment the following line if you do not want to return any records when validation fails
-            // $query->where('0=1');
-            return $dataProvider;
-        }
-
-        // grid filtering conditions
-        $query->andFilterWhere([
-            'id' => $this->id,
-        ]);
-
-        $query->andFilterWhere(['like', 'status', $this->status]);
-
+    if (!$this->validate()) {
         return $dataProvider;
+    }
+
+    // Фильтрация по роли
+    $currentUser = Yii::$app->user->identity;
+    if ($currentUser && !$currentUser->isAdmin()) {
+        // Обычный пользователь видит только свои заявки
+        $query->andWhere(['user_id' => $currentUser->id]);
+    }
+
+    $query->andFilterWhere([
+        'id' => $this->id,
+        'status' => $this->status,
+    ]);
+
+    return $dataProvider;
     }
 }
