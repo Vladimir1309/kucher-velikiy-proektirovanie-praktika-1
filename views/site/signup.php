@@ -9,17 +9,17 @@ use yii\bootstrap4\Html;
 
 $this->title = 'Регистрация';
 ?>
-<div class="site-signup">
-    <h1><?= Html::encode($this->title) ?></h1>
+<div class="site-signup auth-card">
+    <h1 class="auth-title"><?= Html::encode($this->title) ?></h1>
 
     <?php $form = ActiveForm::begin([
         'id' => 'signup-form',
         'layout' => 'horizontal',
         'fieldConfig' => [
             'template' => "{label}\n{input}\n{error}",
-            'labelOptions' => ['class' => 'col-lg-2 col-form-label mr-lg-3'],
-            'inputOptions' => ['class' => 'col-lg-3 form-control'],
-            'errorOptions' => ['class' => 'col-lg-7 invalid-feedback'],
+            'labelOptions' => ['class' => 'col-md-3 col-form-label'],
+            'inputOptions' => ['class' => 'col-md-9 form-control'],
+            'errorOptions' => ['class' => 'offset-md-3 col-md-9 invalid-feedback'],
         ],
     ]); ?>
 
@@ -29,11 +29,18 @@ $this->title = 'Регистрация';
 
         <?= $form->field($model, 'password')->passwordInput() ?>
 
-        <div class="form-group">
-            <div class="offset-lg-2 col-lg-10">
-                <?= Html::submitButton('Зарегистрироваться', ['class' => 'btn btn-primary', 'name' => 'signup-button']) ?>
+        <div class="form-group row mb-0 mt-4">
+            <div class="col-12">
+                <?= Html::submitButton('Зарегистрироваться', ['class' => 'btn-mint auth-submit', 'name' => 'signup-button']) ?>
             </div>
         </div>
+
+        <div class="row mt-3">
+            <div class="col-12 text-center auth-switch">
+                Уже есть аккаунт? <?= Html::a('Войти', ['/site/login']) ?>
+            </div>
+        </div>
+
 
     <?php ActiveForm::end(); ?>
 </div>
