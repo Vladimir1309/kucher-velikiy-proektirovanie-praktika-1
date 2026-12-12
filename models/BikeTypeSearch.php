@@ -84,12 +84,12 @@ class BikeTypeSearch extends BikeType
         return $dataProvider;
     }
 
-    // Фильтрация по роли
-    $currentUser = Yii::$app->user->identity;
-    if ($currentUser && !$currentUser->isAdmin()) {
-        // Обычный пользователь видит только свои заявки
-        $query->andWhere(['user_id' => $currentUser->id]);
-    }
+    // // Фильтрация по роли
+    // $currentUser = Yii::$app->user->identity;
+    // if ($currentUser && !$currentUser->isAdmin()) {
+    //     // Обычный пользователь видит только свои заявки
+    //     $query->andWhere(['user_id' => $currentUser->id]);
+    // }
 
     $query->andFilterWhere([
         'id' => $this->id,

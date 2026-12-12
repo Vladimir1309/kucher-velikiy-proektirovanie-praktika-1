@@ -39,19 +39,29 @@ class UserController extends Controller
     //     );
     // }
     public function behaviors()
-{
-    return [
-        'access' => [
-            'class' => AccessControl::class,
-            'rules' => [
-                [
-                    'allow' => true,
-                    'roles' => ['@'], // только авторизованные
+    {
+        return [
+            'access' => [
+                'class' => AccessControl::class,
+                'rules' => [
+                    [
+                        'allow' => true,
+                        'roles' => ['@'],
+                        'matchCallback' => function ($rule, $action) {
+                            return Yii::$app->user->identity->isAdmin();
+                        },
+                    ],
                 ],
             ],
-        ],
-    ];
-}
+            'verbs' => [
+                'class' => VerbFilter::class,
+                'actions' => [
+                    'delete' => ['POST'],
+                ],
+            ],
+        ];
+    }
+
 
 
     /**
@@ -92,20 +102,14 @@ class UserController extends Controller
     {
         $model = new User();
 
-        if (!Yii::$app->user->identity->isAdmin()) {
-            $model->user_id = Yii::$app->user->id;
-        }
-    
         if ($model->load(Yii::$app->request->post()) && $model->save()) {
-            Yii::$app->session->setFlash('success', 'Юзер успешно создан.');
+            Yii::$app->session->setFlash('success', 'Пользователь успешно создан.');
             return $this->redirect(['view', 'id' => $model->id]);
         }
-    
+
         return $this->render('create', [
             'model' => $model,
-            'emails' => ArrayHelper::map(Bike::find()->all(), 'id', 'email'),
-            'passwords' => ArrayHelper::map(RentalStatus::find()->all(), 'id', 'passwords'),
-            'phone' => ArrayHelper::map(User::find()->all(), 'id', 'email'),
+            'roles' => ArrayHelper::map(Role::find()->all(), 'id', 'name'),
         ]);
 
         // if ($model->load(Yii::$app->request->post()) && $model->save()) {
@@ -130,15 +134,11 @@ class UserController extends Controller
     {
         $model = $this->findModel($id);
 
-        if (!Yii::$app->user->identity->isAdmin() && $model->user_id != Yii::$app->user->id) {
-            throw new ForbiddenHttpException('Вы не можете редактировать чужую заявку.');
-        }
-
         if ($model->load(Yii::$app->request->post()) && $model->save()) {
-            Yii::$app->session->setFlash('success', 'Юзер успешно обновлен.');
+            Yii::$app->session->setFlash('success', 'Пользователь успешно обновлен.');
             return $this->redirect(['view', 'id' => $model->id]);
         }
-    
+
         return $this->render('update', [
             'model' => $model,
             'roles' => ArrayHelper::map(Role::find()->all(), 'id', 'name'),
@@ -155,12 +155,6 @@ class UserController extends Controller
     public function actionDelete($id)
     {
         $this->findModel($id)->delete();
-
-        if (!Yii::$app->user->identity->isAdmin() && $model->user_id != Yii::$app->user->id) {
-            throw new ForbiddenHttpException('Вы не можете удалить чужую заявку.');
-        }
-
-        $model->delete();
 
         return $this->redirect(['index']);
     }

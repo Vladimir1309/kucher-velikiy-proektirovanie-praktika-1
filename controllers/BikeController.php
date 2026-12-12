@@ -40,18 +40,28 @@ class BikeController extends Controller
     // }
     public function behaviors()
     {
-    return [
-        'access' => [
-            'class' => AccessControl::class,
-            'rules' => [
-                [
-                    'allow' => true,
-                    'roles' => ['@'], // только авторизованные
+        return [
+            'access' => [
+                'class' => AccessControl::class,
+                'rules' => [
+                    [
+                        'allow' => true,
+                        'roles' => ['@'],
+                        'matchCallback' => function ($rule, $action) {
+                            return Yii::$app->user->identity->isAdmin();
+                        },
+                    ],
                 ],
             ],
-        ],
-    ];
+            'verbs' => [
+                'class' => VerbFilter::class,
+                'actions' => [
+                    'delete' => ['POST'],
+                ],
+            ],
+        ];
     }
+
 
 
     /**
@@ -133,10 +143,6 @@ class BikeController extends Controller
 
         $model = $this->findModel($id);
 
-        if (!Yii::$app->user->identity->isAdmin() && $model->user_id != Yii::$app->user->id) {
-            throw new ForbiddenHttpException('Вы не можете редактировать чужую заявку.');
-        }
-
         if ($model->load(Yii::$app->request->post()) && $model->save()) {
             Yii::$app->session->setFlash('success', 'Велосипед успешно обновлен.');
             return $this->redirect(['view', 'id' => $model->id]);
@@ -167,12 +173,6 @@ class BikeController extends Controller
     public function actionDelete($id)
     {
         $this->findModel($id)->delete();
-
-        if (!Yii::$app->user->identity->isAdmin() && $model->user_id != Yii::$app->user->id) {
-            throw new ForbiddenHttpException('Вы не можете удалить чужую заявку.');
-        }
-
-        $model->delete();
 
         return $this->redirect(['index']);
     }

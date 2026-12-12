@@ -9,6 +9,7 @@ use yii\web\NotFoundHttpException;
 use yii\filters\VerbFilter;
 use yii\web\ForbiddenHttpException;
 use yii\filters\AccessControl;
+use Yii;
 
 /**
  * RentalStatusController implements the CRUD actions for RentalStatus model.
@@ -33,19 +34,29 @@ class RentalStatusController extends Controller
     //     );
     // }
     public function behaviors()
-{
-    return [
-        'access' => [
-            'class' => AccessControl::class,
-            'rules' => [
-                [
-                    'allow' => true,
-                    'roles' => ['@'], // только авторизованные
+    {
+        return [
+            'access' => [
+                'class' => AccessControl::class,
+                'rules' => [
+                    [
+                        'allow' => true,
+                        'roles' => ['@'],
+                        'matchCallback' => function ($rule, $action) {
+                            return Yii::$app->user->identity->isAdmin();
+                        },
+                    ],
                 ],
             ],
-        ],
-    ];
-}
+            'verbs' => [
+                'class' => VerbFilter::class,
+                'actions' => [
+                    'delete' => ['POST'],
+                ],
+            ],
+        ];
+    }
+
 
 
     /**
@@ -86,10 +97,6 @@ class RentalStatusController extends Controller
     {
         $model = new RentalStatus();
 
-        if (!Yii::$app->user->identity->isAdmin()) {
-            $model->user_id = Yii::$app->user->id;
-        }
-    
         if ($model->load(Yii::$app->request->post()) && $model->save()) {
             Yii::$app->session->setFlash('success', 'Статус заявки на аренду успешно создан.');
             return $this->redirect(['view', 'id' => $model->id]);
@@ -97,7 +104,6 @@ class RentalStatusController extends Controller
     
         return $this->render('create', [
             'model' => $model,
-            'statuses' => ArrayHelper::map(RentalStatus::find()->all(), 'id', 'status'),
         ]);
 
         // if ($this->request->isPost) {
@@ -124,14 +130,11 @@ class RentalStatusController extends Controller
     {
         $model = $this->findModel($id);
 
-        if (!Yii::$app->user->identity->isAdmin() && $model->user_id != Yii::$app->user->id) {
-            throw new ForbiddenHttpException('Вы не можете редактировать чужую заявку.');
-        }
-
-        if ($this->request->isPost && $model->load($this->request->post()) && $model->save()) {
+        if ($model->load(Yii::$app->request->post()) && $model->save()) {
+            Yii::$app->session->setFlash('success', 'Статус заявки на аренду успешно обновлен.');
             return $this->redirect(['view', 'id' => $model->id]);
         }
-
+    
         return $this->render('update', [
             'model' => $model,
         ]);
@@ -147,12 +150,6 @@ class RentalStatusController extends Controller
     public function actionDelete($id)
     {
         $this->findModel($id)->delete();
-
-        if (!Yii::$app->user->identity->isAdmin() && $model->user_id != Yii::$app->user->id) {
-            throw new ForbiddenHttpException('Вы не можете удалить чужую заявку.');
-        }
-
-        $model->delete();
 
         return $this->redirect(['index']);
     }

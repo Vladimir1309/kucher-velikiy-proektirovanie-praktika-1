@@ -9,6 +9,7 @@ use yii\web\NotFoundHttpException;
 use yii\filters\VerbFilter;
 use yii\web\ForbiddenHttpException;
 use yii\filters\AccessControl;
+use Yii;
 
 /**
  * BikeStatusController implements the CRUD actions for BikeStatus model.
@@ -34,18 +35,28 @@ class BikeStatusController extends Controller
     // }
     public function behaviors()
     {
-    return [
-        'access' => [
-            'class' => AccessControl::class,
-            'rules' => [
-                [
-                    'allow' => true,
-                    'roles' => ['@'], // только авторизованные
+        return [
+            'access' => [
+                'class' => AccessControl::class,
+                'rules' => [
+                    [
+                        'allow' => true,
+                        'roles' => ['@'],
+                        'matchCallback' => function ($rule, $action) {
+                            return Yii::$app->user->identity->isAdmin();
+                        },
+                    ],
                 ],
             ],
-        ],
-    ];
+            'verbs' => [
+                'class' => VerbFilter::class,
+                'actions' => [
+                    'delete' => ['POST'],
+                ],
+            ],
+        ];
     }
+
 
 
     /**
@@ -86,10 +97,6 @@ class BikeStatusController extends Controller
     {
         $model = new BikeStatus();
 
-        if (!Yii::$app->user->identity->isAdmin()) {
-            $model->user_id = Yii::$app->user->id;
-        }
-    
         if ($model->load(Yii::$app->request->post()) && $model->save()) {
             Yii::$app->session->setFlash('success', 'Статус велосипеда успешно создан.');
             return $this->redirect(['view', 'id' => $model->id]);
@@ -97,7 +104,6 @@ class BikeStatusController extends Controller
     
         return $this->render('create', [
             'model' => $model,
-            'statuses' => ArrayHelper::map(RentalStatus::find()->all(), 'id', 'status'),
         ]);
 
         // if ($this->request->isPost) {
@@ -124,14 +130,11 @@ class BikeStatusController extends Controller
     {
         $model = $this->findModel($id);
 
-        if (!Yii::$app->user->identity->isAdmin() && $model->user_id != Yii::$app->user->id) {
-            throw new ForbiddenHttpException('Вы не можете редактировать чужую заявку.');
-        }
-
-        if ($this->request->isPost && $model->load($this->request->post()) && $model->save()) {
+        if ($model->load(Yii::$app->request->post()) && $model->save()) {
+            Yii::$app->session->setFlash('success', 'Статус велосипеда успешно обновлен.');
             return $this->redirect(['view', 'id' => $model->id]);
         }
-
+    
         return $this->render('update', [
             'model' => $model,
         ]);
@@ -147,12 +150,6 @@ class BikeStatusController extends Controller
     public function actionDelete($id)
     {
         $this->findModel($id)->delete();
-
-        if (!Yii::$app->user->identity->isAdmin() && $model->user_id != Yii::$app->user->id) {
-            throw new ForbiddenHttpException('Вы не можете удалить чужую заявку.');
-        }
-
-        $model->delete();
 
         return $this->redirect(['index']);
     }
